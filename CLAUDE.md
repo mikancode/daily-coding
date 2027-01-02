@@ -3,16 +3,26 @@
 思いついたものを、動くところまで小さく作って積み上げる実験場。**1 フォルダ = 1 プロダクト**のモノレポ。
 
 このリポジトリで作業するエージェントが、即座に実行・参照すべき事実だけを書く。
-開発規約（コミット形式・開発フロー・フォルダ名・独立リポジトリへの昇格基準）は開発者向けに `.github/CONTRIBUTING.md` へまとめてある。
-作業時はエージェントもこれに従う。
+このリポジトリだけの開発規約（検証・フォルダ名・公開のしかた・独立リポジトリへの昇格基準）は `.github/CONTRIBUTING.md` にある。
+コミット形式やレビューなどの規約は、作者の共通規約に従う。
+作業時はエージェントも両方を読み、食い違うときは `.github/CONTRIBUTING.md` を優先する。
 
 ## テストの実行方法
 
-テストも CI も存在しない。リポジトリ全体で共通の依存関係・パッケージマネージャも無く、
+CI は無い。リポジトリ全体で共通の依存関係・パッケージマネージャも無く、
 **ルートで `npm install` しない。**
 
-各プロダクトの検証は、そのフォルダの `package.json` にあるスクリプト
-（`npm run lint` / `npm run build` など）を使う。ビルド・実行方法は各プロダクトの README を読む。
+検証の方法はプロダクトごとに違う。ビルド・実行方法は各プロダクトの README を読む。
+
+- `20260924-skill-tree-puzzle`: リポジトリのルートで次のテストを実行する。型検査などは README の「検証」にある
+
+  ```bash
+  node --test '20260924-skill-tree-puzzle/tests/*.test.js'
+  ```
+
+- `20260104-that-instrument-innocencer`、`20251226-one-stroke-puzzle/app`:
+  テストは無い。そのフォルダの `package.json` にあるスクリプト（`npm run lint` / `npm run build`）を使う
+- それ以外: テストも `package.json` も無い。README に従って動かして確かめる
 
 ## 触ってはいけないディレクトリ
 
@@ -22,9 +32,8 @@
 ## Vercel の不具合調査
 
 Vercel にデプロイしたプロダクトは、claude.ai の Vercel コネクタ（`mcp__claude_ai_Vercel__*`）で調べる。
-使えるツールは `~/.claude/settings.json`（dotfiles）の permissions で絞ってあり、
-次の手順で使うもの以外は deny されている。
-claude.ai 側のコネクタ設定は Claude Code には効かない。
+次の手順は、読み取りのツールだけで済む。
+呼び出しが拒否されたときは、別のツールで代えず、ユーザーに確認する。
 
 1. `list_teams` でチーム ID を得る
 2. `list_projects` に `teamId` を付けて、対象のプロジェクト ID を得る。
